@@ -479,6 +479,13 @@ section {
     padding: 2rem
 }
 
+.plan1 .card-content-plan,
+.plan3-premium .card-content-plan,
+.plan5 .card-content-plan,
+.plan6 .card-content-plan {
+    padding-top: 3rem
+}
+
 .card-content-plan .card-title {
     color: var(--text-dark)
 }
