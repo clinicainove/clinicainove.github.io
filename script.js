@@ -181,7 +181,7 @@ if ("serviceWorker" in navigator) {
             });
     });
 
-    // Escuta a troca de comando. Quando o 'v4' assumir o lugar do 'v3', limpa o cache e atualiza a tela da cliente
+    // Escuta a troca de comando. Quando o 'v7' assumir o lugar do 'v6', limpa o cache e atualiza a tela da cliente
     let isRefreshing = false;
     navigator.serviceWorker.addEventListener("controllerchange", () => {
         if (!isRefreshing) {
