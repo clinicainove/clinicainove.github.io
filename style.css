@@ -646,7 +646,15 @@ section {
 }
 
 .navbar-brand {
-    gap: 1rem
+    gap: 1rem;
+    text-decoration: none;
+    cursor: pointer
+}
+
+.navbar-brand:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+    border-radius: 4px
 }
 
 .navbar-brand img {
@@ -847,6 +855,27 @@ section {
     background-color: var(--bg-white)
 }
 
+.sobre {
+    position: relative;
+    overflow: hidden;
+}
+
+.sobre-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: clamp(120px, 18vw, 220px);
+    pointer-events: none;
+}
+
+.sobre-container {
+    position: relative;
+    z-index: 1;
+}
+
 .sobre-grid {
     display: grid;
     gap: 4rem
@@ -989,7 +1018,7 @@ section {
 
 .depoimentos,
 .servicos {
-    background-color: var(--bg-light)
+    background-color: var(--bg-light);
 }
 
 .sobre-accessibility-info svg {
@@ -2411,4 +2440,17 @@ section {
         margin: 0;
         display: block !important
     }
+}
+
+html.lenis,
+html.lenis body {
+    height: auto
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden
 }

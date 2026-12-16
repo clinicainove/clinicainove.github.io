@@ -1,3 +1,19 @@
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+window.lenis = null;
+if (typeof Lenis !== "undefined" && !prefersReducedMotion) {
+    window.lenis = new Lenis({
+        duration: 1.4,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        syncTouch: false
+    });
+    function lenisRaf(time) {
+        window.lenis.raf(time);
+        requestAnimationFrame(lenisRaf);
+    }
+    requestAnimationFrame(lenisRaf);
+}
+
 /* SCROLL SUAVE PARA LINKS ÂNCORA */
 /* global document, window, navigator, console, confirm */
 // Cacheia altura da navbar (evita reflow repetido)
@@ -27,7 +43,7 @@ let resizeTimeout;
             if (s) {
                 let r = getNavbarHeight(),
                     a = s.getBoundingClientRect().top + window.pageYOffset - r - 20;
-                window.scrollTo({ top: a, behavior: "smooth" });
+                window.lenis ? window.lenis.scrollTo(a, { duration: 1.4 }) : window.scrollTo({ top: a, behavior: "smooth" });
                 let o = document.querySelector(".navbar-desktop-nav");
                 cachedWindowWidth < 768 && o && (o.style.display = "none");
             }
@@ -191,3 +207,9 @@ if ("serviceWorker" in navigator) {
         }
     });
 }
+
+// Logo/nome no header: volta ao topo da página
+document.querySelector(".navbar-brand")?.addEventListener("click", function (e) {
+    e.preventDefault();
+    window.lenis ? window.lenis.scrollTo(0, { duration: 1.4 }) : window.scrollTo({ top: 0, behavior: "smooth" });
+});
