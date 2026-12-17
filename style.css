@@ -70,6 +70,7 @@ body {
     --text-gray: #78716c;
     --bg-white: #ffffff;
     --bg-light: #FAFAF9;
+    --bg-sand: #F5EFE4;
     --border-light: #f5f5f4;
     --border-gray: #e7e5e4;
     --yellow-star: #facc15;
@@ -726,7 +727,7 @@ section {
 .hero {
     position: relative;
     padding-top: 10px;
-    background-color: var(--bg-light)
+    background-color: var(--bg-sand)
 }
 
 .hero-container {
@@ -807,7 +808,9 @@ section {
     width: 100%;
     height: 100%;
     border-radius: 1.5rem;
-    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+    position: relative;
+    z-index: 1
 }
 
 .hero-image img {
@@ -849,6 +852,42 @@ section {
     opacity: .4
 }
 
+.hero-image-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: -20px;
+    bottom: -20px;
+    border-radius: 1.5rem;
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+    background-color: var(--primary);
+    z-index: 0
+}
+
+.hero-photo-badge {
+    position: absolute;
+    left: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 2;
+    background-color: var(--primary);
+    color: #fff;
+    padding: .65rem 1.25rem .65rem 1rem;
+    font-size: .875rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px))
+}
+
+.hero-photo-badge::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -.5rem;
+    width: 2.25rem;
+    height: 2px;
+    background-color: #fff
+}
+
 .planos,
 .sobre {
     padding: 5rem 0;
@@ -888,9 +927,8 @@ section {
 .sobre-image-container {
     border-radius: 1.5rem;
     overflow: hidden;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
     border: 1px solid var(--primary);
-    box-shadow: 0 25px 50px -12px var(--primary)
+    box-shadow: 0 25px 50px -12px rgba(255, 255, 255, 1)
 }
 
 .sobre-image {
@@ -907,7 +945,7 @@ section {
     max-width: 200px;
     background-color: var(--bg-white);
     border-radius: .75rem;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .1), 0 8px 10px -6px rgba(0, 0, 0, .1);
+    box-shadow: 0 20px 25px -5px rgba(248, 246, 246, 0.432), 0 8px 10px -6px rgba(0, 0, 0, .1);
     border: 0
 }
 
@@ -1016,7 +1054,10 @@ section {
     margin-top: 2rem
 }
 
-.depoimentos,
+.depoimentos {
+    background-color: #F5EFE4;
+}
+
 .servicos {
     background-color: var(--bg-light);
 }
@@ -1093,7 +1134,7 @@ section {
 
 .depoimentos-grid {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.1rem;
     grid-template-columns: repeat(2, 1fr)
 }
 
@@ -1181,6 +1222,68 @@ section {
     justify-content: center;
     gap: .75rem;
     margin-top: .5rem
+}
+
+.google-reviews-link {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: .625rem;
+    margin: 1rem auto 0;
+    padding: .25rem .5rem;
+    border-radius: .5rem;
+    color: var(--text-dark);
+    text-align: left;
+    text-decoration: none
+}
+
+.google-reviews-link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px
+}
+
+.google-reviews-icon {
+    width: 28px;
+    height: 28px;
+    flex: none
+}
+
+.google-reviews-content {
+    display: grid;
+    gap: .125rem
+}
+
+.google-reviews-title,
+.google-reviews-rating {
+    font-size: .8125rem;
+    font-weight: 600;
+    line-height: 1.2
+}
+
+.google-reviews-rating {
+    display: flex;
+    align-items: center;
+    gap: .25rem
+}
+
+.google-reviews-rating svg {
+    width: 14px;
+    height: 14px;
+    fill: #fbbc04
+}
+
+.google-reviews-cta {
+    color: var(--text-muted);
+    font-size: .75rem;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 2px;
+    transition: color .15s, text-decoration-color .15s
+}
+
+.google-reviews-link:hover .google-reviews-cta {
+    color: var(--primary);
+    text-decoration-color: currentColor
 }
 
 .carousel-dot {
@@ -1746,6 +1849,8 @@ section {
     .hero-reviews-separator,
     .hero-right-wrapper,
     .hero-shape,
+    .hero-image-frame,
+    .hero-photo-badge,
     .sobre-accessibility-info,
     .sobre-floating-card {
         display: none
@@ -2064,6 +2169,8 @@ section {
 
     .footer-col-about .footer-title,
     .hero-shape,
+    .hero-image-frame,
+    .hero-photo-badge,
     .navbar-desktop-nav a:nth-child(3),
     .navbar-desktop-nav a:nth-child(6),
     .navbar-mobile-menu-button {
@@ -2453,4 +2560,48 @@ html.lenis body {
 
 .lenis.lenis-stopped {
     overflow: hidden
+}
+
+/* Sobre: fundo roxo solido com elementos invertidos para contraste */
+.sobre {
+    background-color: var(--primary)
+}
+
+.sobre .badge {
+    background-color: rgba(255, 255, 255, .15);
+    color: #fff;
+    border-color: rgba(255, 255, 255, .4)
+}
+
+.sobre .sobre-section-title {
+    color: #fff !important
+}
+
+.sobre .text-highlight {
+    color: var(--primary-light)
+}
+
+.sobre .sobre-description {
+    color: rgba(255, 255, 255, .85)
+}
+
+.sobre .feature-icon {
+    background-color: #fff
+}
+
+.sobre .feature-icon svg {
+    color: var(--primary)
+}
+
+.sobre .feature-text {
+    color: #fff
+}
+
+.sobre .sobre-accessibility-info {
+    background-color: #fff
+}
+
+.sobre .sobre-image-container {
+    border-color: rgba(255, 255, 255, .3);
+    box-shadow: 0 25px 50px -12px rgba(255, 255, 255, .85)
 }
