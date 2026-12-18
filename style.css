@@ -8,7 +8,8 @@ svg {
 .badge,
 .btn {
     display: inline-flex;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, .1), 0 1px 2px -1px rgba(0, 0, 0, .1)
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, .1), 0 1px 2px -1px rgba(0, 0, 0, .1);
+
 }
 
 .btn-full,
@@ -156,8 +157,8 @@ section {
 }
 
 .hero .badge {
-    padding: .5rem 1rem;
-    font-size: .875rem;
+    padding: .1rem 1rem;
+    font-size: .75rem;
     font-weight: 500;
     margin-bottom: 1.5rem
 }
@@ -677,9 +678,10 @@ section {
 
 .navbar-nav-link {
     color: var(--text-muted);
+    font-size: 14px;
     font-weight: 500;
     transition: color .2s;
-    position: relative
+    position: relative;
 }
 
 .carousel-arrow,
@@ -744,7 +746,8 @@ section {
 
 .hero-content {
     z-index: 10;
-    padding: 0
+    padding: 0;
+    background-color: #6E2923;
 }
 
 .hero-title {
@@ -1260,6 +1263,13 @@ section {
     line-height: 1.2
 }
 
+.google-reviews-title {
+    display: flex;
+    align-items: center;
+    gap: .2rem;
+    white-space: nowrap
+}
+
 .google-reviews-rating {
     display: flex;
     align-items: center;
@@ -1269,6 +1279,13 @@ section {
 .google-reviews-rating svg {
     width: 14px;
     height: 14px;
+    fill: #fbbc04
+}
+
+.google-reviews-title svg {
+    width: 12px;
+    height: 12px;
+    flex: none;
     fill: #fbbc04
 }
 
@@ -1464,8 +1481,7 @@ section {
     line-height: 1;
     color: var(--primary);
     flex-shrink: 0;
-    transition:
-        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
         color 0.2s;
     display: inline-block;
 }
@@ -2218,7 +2234,7 @@ section {
     }
 
     .hero .badge {
-        padding: .5rem 1rem;
+        padding: .1rem 1rem;
         font-size: .875rem;
         margin-bottom: .75rem;
         width: fit-content
@@ -2604,4 +2620,86 @@ html.lenis body {
 .sobre .sobre-image-container {
     border-color: rgba(255, 255, 255, .3);
     box-shadow: 0 25px 50px -12px rgba(255, 255, 255, .85)
+}
+
+/* Hero desktop: 100vh, painel vinho na metade esquerda e conteúdo invertido */
+@media (min-width:1024px) {
+    .hero {
+        min-height: 100vh
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 50%;
+        background-color: #6E2923;
+        z-index: 0
+    }
+
+    .hero .badge {
+        background-color: #F8F0E5;
+        color: #6E2923;
+        border-color: rgba(248, 240, 229, .35);
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-left-radius: 0;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+    }
+
+    .hero .hero-title {
+        color: #F8F0E5
+    }
+
+    .hero .text-highlight {
+        color: #F2C79C
+    }
+
+    .hero .hero-subtitle {
+        color: rgba(248, 240, 229, .85)
+    }
+
+    .hero .btn-primary {
+        background-color: #F8F0E5;
+        color: #6E2923
+    }
+
+    .hero .btn-primary:hover {
+        background-color: #fff;
+        color: #6E2923
+    }
+
+    .hero .btn-outline {
+        background-color: transparent;
+        border-color: rgba(248, 240, 229, .5);
+        color: #F8F0E5
+    }
+
+    .hero .btn-outline:hover {
+        background-color: rgba(248, 240, 229, .12);
+        border-color: #F8F0E5;
+        box-shadow: 0 0 20px rgba(248, 240, 229, .2)
+    }
+
+    .hero .hero-reviews {
+        border-top-color: rgba(248, 240, 229, .25)
+    }
+
+    .hero .hero-reviews-text {
+        color: #F8F0E5
+    }
+
+    .hero .hero-reviews-separator {
+        background-color: rgba(248, 240, 229, .35)
+    }
+
+    .hero .icon-accessibility {
+        color: #F2C79C
+    }
+}
+
+.hero .hero-reviews-logos span {
+    color: #f8f0e5
 }
