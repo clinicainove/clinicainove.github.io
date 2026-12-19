@@ -1833,8 +1833,9 @@ section {
     }
 
     .hero-subtitle {
-        font-size: 1.11rem;
+        font-size: 1rem;
         line-height: 1.5;
+        margin-top: 1.5cm;
         margin-bottom: 1.5rem
     }
 
@@ -1842,6 +1843,10 @@ section {
         flex-direction: column;
         gap: 1.75rem;
         margin-bottom: 2rem
+    }
+
+    .hero-buttons .btn-outline {
+        display: none
     }
 
     .btn-large {
@@ -2045,6 +2050,12 @@ section {
         font-size: 4rem
     }
 
+
+    .google-reviews-title svg {
+        display: none;
+    }
+
+
     .Waze,
     .carousel-arrow {
         display: none
@@ -2148,6 +2159,103 @@ section {
     .footer-dev {
         text-align: center;
         font-size: .8125rem
+    }
+
+    /* Paleta desktop e fluxo vertical do hero no mobile. */
+    .hero .badge {
+        background-color: #F8F0E5;
+        color: #6E2923;
+        border-color: rgba(248, 240, 229, .35);
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-left-radius: 0;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%)
+    }
+
+    .hero-image-container {
+        z-index: 1;
+        opacity: .25
+    }
+
+    .hero {
+        min-height: calc(100vh - 60px);
+        background-color: var(--primary)
+    }
+
+    .hero-grid {
+        min-height: calc(100vh - 60px)
+    }
+
+    .hero-content {
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 60px);
+        padding-bottom: 3rem;
+        background-color: transparent
+    }
+
+    .hero .badge {
+        align-self: flex-start;
+        width: fit-content;
+        padding-left: .5rem;
+        padding-right: .5rem;
+        margin-left: -.58rem;
+        transform: translateY(-.5cm)
+    }
+
+    .hero .hero-title {
+        margin-top: 1cm
+    }
+
+    .hero .hero-subtitle {
+        margin-top: auto;
+        position: relative;
+        top: 1cm
+    }
+
+    .hero .hero-buttons,
+    .hero .hero-reviews {
+        position: relative;
+        top: 1cm
+    }
+
+    .hero .hero-title {
+        color: #F8F0E5
+    }
+
+    .hero .text-highlight {
+        color: #F2C79C
+    }
+
+    .hero .hero-subtitle {
+        color: rgba(248, 240, 229, .85)
+    }
+
+    .hero .btn-primary {
+        background-color: #F8F0E5;
+        color: #6E2923
+    }
+
+    .hero .btn-primary:hover {
+        background-color: #fff;
+        color: #6E2923
+    }
+
+    .hero .hero-reviews {
+        border-top-color: rgba(248, 240, 229, .25)
+    }
+
+    .hero .hero-reviews-text {
+        color: #F8F0E5
+    }
+
+    .hero .hero-reviews-separator {
+        background-color: rgba(248, 240, 229, .35)
+    }
+
+    .hero .icon-accessibility {
+        color: #F2C79C
     }
 }
 
