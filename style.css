@@ -527,7 +527,7 @@ section {
     border-radius: .45rem;
     background-color: var(--bg-white);
     transition: transform .3s, box-shadow .3s;
-    border: .5px solid var(--text-gray)
+    border: 1px solid var(--text-gray)
 }
 
 .feature-item {
@@ -561,7 +561,7 @@ section {
 .sobre .feature-icon {
     width: 1.5rem;
     height: 1.5rem;
-    background-color: var(--primary)
+    background-color: var(--)
 }
 
 .feature-icon svg {
@@ -747,7 +747,7 @@ section {
 .hero-content {
     z-index: 10;
     padding: 0;
-    background-color: #6E2923;
+    background-color: var(--primary);
 }
 
 .hero-title {
@@ -1138,7 +1138,8 @@ section {
 .depoimentos-grid {
     display: grid;
     gap: 1.1rem;
-    grid-template-columns: repeat(2, 1fr)
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-right: 1px
 }
 
 .testimonial-quote {
@@ -2578,27 +2579,28 @@ html.lenis body {
     overflow: hidden
 }
 
-/* Sobre: fundo roxo solido com elementos invertidos para contraste */
+/* Sobre: paleta creme com textos escuros e destaques roxos */
 .sobre {
-    background-color: var(--primary)
+    background-color: #F5EFE4;
+    --text-muted: #4a4741
 }
 
 .sobre .badge {
-    background-color: rgba(255, 255, 255, .15);
-    color: #fff;
-    border-color: rgba(255, 255, 255, .4)
+    background-color: #fff;
+    color: var(--primary-hover);
+    border-color: var(--primary-light)
 }
 
 .sobre .sobre-section-title {
-    color: #fff !important
+    color: var(--text-dark) !important
 }
 
 .sobre .text-highlight {
-    color: var(--primary-light)
+    color: var(--primary-hover)
 }
 
 .sobre .sobre-description {
-    color: rgba(255, 255, 255, .85)
+    color: var(--text-muted)
 }
 
 .sobre .feature-icon {
@@ -2610,7 +2612,7 @@ html.lenis body {
 }
 
 .sobre .feature-text {
-    color: #fff
+    color: #443c3c
 }
 
 .sobre .sobre-accessibility-info {
@@ -2618,8 +2620,12 @@ html.lenis body {
 }
 
 .sobre .sobre-image-container {
-    border-color: rgba(255, 255, 255, .3);
-    box-shadow: 0 25px 50px -12px rgba(255, 255, 255, .85)
+    border-color: var(--primary);
+    box-shadow: 0 25px 50px -12px rgba(112, 50, 147, .38)
+}
+
+.sobre .sobre-floating-card {
+    box-shadow: 0 20px 25px -5px rgba(112, 50, 147, .28), 0 8px 10px -6px rgba(112, 50, 147, .2)
 }
 
 /* Hero desktop: 100vh, painel vinho na metade esquerda e conteúdo invertido */
@@ -2635,7 +2641,7 @@ html.lenis body {
         bottom: 0;
         left: 0;
         width: 50%;
-        background-color: #6E2923;
+        background-color: var(--primary);
         z-index: 0
     }
 
