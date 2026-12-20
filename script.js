@@ -172,8 +172,65 @@ class TestimonialsCarousel {
     }
 }
 
+class PlanosCarousel {
+    constructor() {
+        this.track = document.querySelector(".planos-carousel-track");
+        this.cards = this.track ? Array.from(this.track.children) : [];
+        this.dotsContainer = document.querySelector(".planos-carousel-dots");
+        this.currentIndex = 0;
+        this.cardWidth = this.cards.length > 0 ? this.cards[0].offsetWidth : 0;
+        if (this.track && this.cards.length > 0) this.init();
+    }
+    init() {
+        this.createDots();
+        this.syncDotsWithScroll();
+        window.addEventListener("resize", () => {
+            this.cardWidth = this.cards[0].offsetWidth;
+        });
+    }
+    createDots() {
+        if (!this.dotsContainer) return;
+        this.dotsContainer.innerHTML = "";
+        this.cards.forEach((_, i) => {
+            const dot = document.createElement("button");
+            dot.classList.add("carousel-dot");
+            dot.setAttribute("aria-label", `Ir para o plano ${i + 1}`);
+            dot.addEventListener("click", () => this.goToIndex(i));
+            this.dotsContainer.appendChild(dot);
+        });
+        this.updateDots();
+    }
+    updateDots() {
+        if (!this.dotsContainer) return;
+        const dots = this.dotsContainer.querySelectorAll(".carousel-dot");
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === this.currentIndex));
+    }
+    goToIndex(i) {
+        this.currentIndex = i;
+        this.track.scrollTo({ left: i * this.cardWidth, behavior: "smooth" });
+    }
+    syncDotsWithScroll() {
+        let debounce;
+        this.track.addEventListener(
+            "scroll",
+            () => {
+                debounce ||
+                    (debounce = setTimeout(() => {
+                        const i = Math.round(this.track.scrollLeft / this.cardWidth);
+                        if (i !== this.currentIndex) {
+                            this.currentIndex = i;
+                            this.updateDots();
+                        }
+                        debounce = null;
+                    }, 80));
+            },
+            { passive: true },
+        );
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-    ((cachedWindowWidth = window.innerWidth), new TestimonialsCarousel());
+    ((cachedWindowWidth = window.innerWidth), new TestimonialsCarousel(), new PlanosCarousel());
 });
 
 /* ==========================================================================
