@@ -1,7 +1,7 @@
 // Clínica Inove - Service Worker
-// Versão: 7
+// Versão: 8.0 - 20261221
 
-const CACHE_NAME = 'clinica-inove-v7'; // ← Incrementa versão
+const CACHE_NAME = 'clinica-inove-v8.0-20261221'; // ← Incrementa versão
 const urlsToCache = [
   '/',
   '/index.html',
@@ -25,7 +25,7 @@ const urlsToCache = [
 
 // Instalação do Service Worker
 self.addEventListener('install', event => {
-  console.log('[SW] Instalando Service Worker v7...');
+  console.log('[SW] Instalando Service Worker v8.0-20261221...');
 
   event.waitUntil(
     caches.open(CACHE_NAME)

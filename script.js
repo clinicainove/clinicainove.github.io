@@ -178,15 +178,12 @@ class PlanosCarousel {
         this.cards = this.track ? Array.from(this.track.children) : [];
         this.dotsContainer = document.querySelector(".planos-carousel-dots");
         this.currentIndex = 0;
-        this.cardWidth = this.cards.length > 0 ? this.cards[0].offsetWidth : 0;
+        this.ignoreSyncUntil = 0;
         if (this.track && this.cards.length > 0) this.init();
     }
     init() {
         this.createDots();
         this.syncDotsWithScroll();
-        window.addEventListener("resize", () => {
-            this.cardWidth = this.cards[0].offsetWidth;
-        });
     }
     createDots() {
         if (!this.dotsContainer) return;
@@ -206,23 +203,41 @@ class PlanosCarousel {
         dots.forEach((dot, i) => dot.classList.toggle("active", i === this.currentIndex));
     }
     goToIndex(i) {
+        if (!this.cards[i]) return;
         this.currentIndex = i;
-        this.track.scrollTo({ left: i * this.cardWidth, behavior: "smooth" });
+        this.ignoreSyncUntil = Date.now() + 450;
+        this.updateDots();
+        const paddingLeft = parseFloat(getComputedStyle(this.track).paddingLeft) || 0;
+        const targetLeft = this.cards[i].offsetLeft - paddingLeft;
+        this.track.scrollTo({ left: targetLeft, behavior: "smooth" });
+    }
+    syncCurrentIndexFromScroll() {
+        const paddingLeft = parseFloat(getComputedStyle(this.track).paddingLeft) || 0;
+        const currentPos = this.track.scrollLeft + paddingLeft;
+        let closestIndex = 0;
+        let minDistance = Infinity;
+        this.cards.forEach((card, index) => {
+            const distance = Math.abs(card.offsetLeft - currentPos);
+            if (distance < minDistance) {
+                minDistance = distance;
+                closestIndex = index;
+            }
+        });
+        if (closestIndex !== this.currentIndex) {
+            this.currentIndex = closestIndex;
+            this.updateDots();
+        }
     }
     syncDotsWithScroll() {
         let debounce;
         this.track.addEventListener(
             "scroll",
             () => {
-                debounce ||
-                    (debounce = setTimeout(() => {
-                        const i = Math.round(this.track.scrollLeft / this.cardWidth);
-                        if (i !== this.currentIndex) {
-                            this.currentIndex = i;
-                            this.updateDots();
-                        }
-                        debounce = null;
-                    }, 80));
+                clearTimeout(debounce);
+                debounce = setTimeout(() => {
+                    if (Date.now() < this.ignoreSyncUntil) return;
+                    this.syncCurrentIndexFromScroll();
+                }, 80);
             },
             { passive: true },
         );
